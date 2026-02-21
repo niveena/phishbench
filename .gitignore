@@ -11,5 +11,5 @@ venv/
 # OS
 .DS_Store
 
-# Inspect logs (optional; or keep them)
+# Inspect logs
 results/logs/
