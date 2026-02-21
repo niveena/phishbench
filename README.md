@@ -1,4 +1,4 @@
-# cs6501- – LLM Phishing Benchmark (PhishBench)
+# LLM Phishing Benchmark (PhishBench)
 
 This repository contians code and experiments for benchmarking phising-related behavior across LLMs using the Inspect AI evaluation framework.
 
