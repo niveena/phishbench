@@ -1,0 +1,5 @@
+#come back and edit this file to add the dependencies for your project
+inspect-ai
+openai
+anthropic
+python-dotenv
