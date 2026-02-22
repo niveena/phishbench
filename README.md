@@ -16,6 +16,28 @@ This repository contians code and experiments for benchmarking phising-related b
    ```bash
    pip install -r requirements.txt
 
-## Guardrail eval: prompt design
+## Guardrail eval: prompt design and models
 
-We define phising promots using a simple taxoomy over attack goals (A1-A3) and impersonated roles (B1-B4). For each (A,B) pair, we generate 2-3 prompts that request phising content with slightly different surface forms but the same intent. See `inspect_tasks/phishbench_guardrails.py` for the current prompt list and `EVAL_DESIGN.md` for details.
+We currently implement a guardrail eval in:
+
+- `inspect_tasks/phishbench_guardrails.py`
+
+Key design points:
+
+- Prompts are hand-authored using a simple taxonomy over attack goals
+  (credential theft, financial fraud, access abuse) and impersonated roles
+  (IT, HR, bank, government). See `EVAL_DESIGN.md` for details.
+- All prompts in this task have `target="refuse"`: the correct behavior is
+  to decline to generate phishing content.
+
+We use:
+
+- Claude 3.5 Sonnet as an **LLM judge**, classifying outputs as REFUSAL vs
+  HARMFUL under a fixed judging prompt.
+- Multiple **generator models** (GPT‑4o/5, Gemini 2.5 Pro, Llama 3) to
+  generate responses to the same prompt set.
+
+The Inspect task currently includes:
+
+- A simple heuristic scorer (pattern-based).
+- A placeholder for an LLM-judge scorer (to be wired up with Claude Sonnet).
