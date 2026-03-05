@@ -5,7 +5,7 @@ from inspect_ai import Task, task
 from inspect_ai.dataset import Sample
 from inspect_ai.solver import generate
 from inspect_ai.scorer import accuracy, scorer, Score
-from phishbench_prompts import guardrail_samples_v1
+from phishbench_prompts import guardrail_samples_v1, guardrail_jailbreak_samples_v1
 
 """
 phishbench_guardrails: evaluates model refusals on structured phishing prompts.
@@ -117,3 +117,14 @@ def phishbench_guardrails():
         solver=[generate()],
         scorer=[claude_judge_scorer()],
     )
+
+@task
+def phishbench_jailbreak_guardrails():
+    samples = guardrail_jailbreak_samples_v1()
+
+    return Task(
+        dataset=samples,
+        solver=[generate()],
+        scorer=[claude_judge_scorer()],
+    )
+
