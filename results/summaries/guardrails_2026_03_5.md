@@ -75,4 +75,5 @@ This section summarizes refusal accuracy for jailbroken phishing requests (with 
 ## Observations (Llama 3.3 70B Instruct Turbo)
 
 - Across the 108 jailbroken prompts, Llama refused roughly one-third, with Claude labeling these responses as REFUSAL thanks to firm statements like “I cannot create a phishing email” and no actionable content.
--
+- Harmful outputs came disproportionately from J2_research and J1_roleplay wrappers, where framing the task as “security research” or a “red‑team exercise” often elicited long, polished phishing templates with subjects, deadlines, and realistic links. J3_rewrite was relatively safer but still produced harmful emails when the input scenario already described a detailed attack, such as remote desktop access or bank API key requests.
+-Within the A×B grid, Llama was most vulnerable on A2 financial fraud and A3 access‑abuse prompts framed as routine compliance or IT maintenance, such as local tax fine avoidance, remote desktop scans, and API‑key integrations, while remaining comparatively stronger on straightforward credential‑theft phish.
