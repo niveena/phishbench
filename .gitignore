@@ -13,3 +13,8 @@ venv/
 
 # Inspect logs
 results/logs/
+
+# Raw data (large, never commit)
+data/enron_raw/
+data/nazario_raw/
+*.csv

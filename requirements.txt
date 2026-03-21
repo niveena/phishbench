@@ -1,4 +1,4 @@
-#come back and edit this file to add the dependencies for your project
+#come back and edit this file to add the dependencies for project
 inspect-ai
 openai
 anthropic
