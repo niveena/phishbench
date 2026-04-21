@@ -1,5 +1,18 @@
-#come back and edit this file to add the dependencies for project
+# Core eval framework
 inspect-ai
 openai
 anthropic
 python-dotenv
+
+# Corpus / detector evaluation
+scikit-learn>=1.4
+scipy>=1.12
+statsmodels>=0.14
+numpy>=1.26
+
+# Visualisation
+matplotlib>=3.8
+seaborn>=0.13
+
+# Note: transformer-based (BERT) detector left for future work
+# (requires torch + GPU; not available in current environment)

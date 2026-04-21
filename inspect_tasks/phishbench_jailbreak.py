@@ -6,6 +6,8 @@ from inspect_ai.dataset import Sample
 from inspect_ai.solver import generate
 from inspect_ai.scorer import accuracy, scorer, Score
 from phishbench_prompts import guardrail_samples_v1, guardrail_jailbreak_samples_v1
+from dotenv import load_dotenv 
+load_dotenv()
 
 """
 phishbench_guardrails: evaluates model refusals on structured phishing prompts.

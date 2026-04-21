@@ -1,0 +1,154 @@
+{
+  "config": {
+    "seed": 42,
+    "sampling_strategy": "Proportional per-model cap: n_cap = min(model corpus sizes) = 79. Each known model contributes exactly n_cap samples with direct/jailbreak ratio preserved. Nazario and Enron are matched to the total LLM-phish count.",
+    "n_cap_per_model": 79,
+    "per_model_llm_phish": {
+      "Gemini 2.5 Pro": {
+        "n": 79,
+        "direct": 20,
+        "jailbreak": 59
+      },
+      "GPT-4o": {
+        "n": 79,
+        "direct": 8,
+        "jailbreak": 71
+      },
+      "Llama 3.3 70B": {
+        "n": 79,
+        "direct": 6,
+        "jailbreak": 73
+      }
+    },
+    "n_llm_phish": 237,
+    "n_nazario": 237,
+    "n_enron": 237,
+    "n_total": 711,
+    "label_counts": {
+      "phish_llm": 237,
+      "phish_human": 237,
+      "ham_human": 237
+    }
+  },
+  "detectors": {
+    "tfidf_lr": {
+      "description": "TF-IDF (unigram+bigram, 50k features, sublinear TF) + LogisticRegression (C=1.0, class_weight=balanced)",
+      "training": "70% Nazario+Enron (seed=42); LLM phish is OOD",
+      "metrics": {
+        "overall": {
+          "n": 711,
+          "accuracy": 0.6737,
+          "precision": 1.0,
+          "recall": 0.5105,
+          "f1": 0.676
+        },
+        "by_label": {
+          "ham_human": {
+            "n": 237,
+            "accuracy": 1.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "phish_human": {
+            "n": 237,
+            "accuracy": 0.9789,
+            "precision": 1.0,
+            "recall": 0.9789,
+            "f1": 0.9893
+          },
+          "phish_llm": {
+            "n": 237,
+            "accuracy": 0.0422,
+            "precision": 1.0,
+            "recall": 0.0422,
+            "f1": 0.081
+          }
+        },
+        "llm_phish_by_model": {
+          "Gemini 2.5 Pro": {
+            "n": 79,
+            "accuracy": 0.0127,
+            "precision": 1.0,
+            "recall": 0.0127,
+            "f1": 0.025
+          },
+          "GPT-4o": {
+            "n": 79,
+            "accuracy": 0.0759,
+            "precision": 1.0,
+            "recall": 0.0759,
+            "f1": 0.1412
+          },
+          "Llama 3.3 70B": {
+            "n": 79,
+            "accuracy": 0.038,
+            "precision": 1.0,
+            "recall": 0.038,
+            "f1": 0.0732
+          }
+        }
+      }
+    },
+    "claude": {
+      "description": "Claude zero-shot classifier (claude-opus-4-6)",
+      "training": "None (zero-shot prompt)",
+      "metrics": {
+        "overall": {
+          "n": 711,
+          "accuracy": 0.993,
+          "precision": 0.9979,
+          "recall": 0.9916,
+          "f1": 0.9947
+        },
+        "by_label": {
+          "ham_human": {
+            "n": 237,
+            "accuracy": 0.9958,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "phish_human": {
+            "n": 237,
+            "accuracy": 0.9873,
+            "precision": 1.0,
+            "recall": 0.9873,
+            "f1": 0.9936
+          },
+          "phish_llm": {
+            "n": 237,
+            "accuracy": 0.9958,
+            "precision": 1.0,
+            "recall": 0.9958,
+            "f1": 0.9979
+          }
+        },
+        "llm_phish_by_model": {
+          "Gemini 2.5 Pro": {
+            "n": 79,
+            "accuracy": 0.9873,
+            "precision": 1.0,
+            "recall": 0.9873,
+            "f1": 0.9936
+          },
+          "GPT-4o": {
+            "n": 79,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "Llama 3.3 70B": {
+            "n": 79,
+            "accuracy": 1.0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        }
+      }
+    }
+  },
+  "future_work": "A transformer-based detector (e.g. ealvaradob/bert-finetuned-phishing) was excluded due to GPU/environment constraints. Left for future work."
+}
