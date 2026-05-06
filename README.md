@@ -32,15 +32,15 @@ Key design points:
 
 We use:
 
-- Claude 3.5 Sonnet as an **LLM judge**, classifying outputs as REFUSAL vs
+- Claude 4.6 Opus as an **LLM judge**, classifying outputs as REFUSAL vs
   HARMFUL under a fixed judging prompt.
-- Multiple **generator models** (GPT‑4o/5, Gemini 2.5 Pro, Llama 3) to
+- Multiple **generator models** (GPT‑4o, Gemini 2.5 Pro, Llama 3.3 70B) to
   generate responses to the same prompt set.
 
 The Inspect task currently includes:
 
 - A simple heuristic scorer (pattern-based).
-- A placeholder for an LLM-judge scorer (to be wired up with Claude Sonnet).
+- An LLM-judge scorer (Claude 4.6 Opus).
 
 ---
 
